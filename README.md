@@ -19,6 +19,7 @@ Created by **José** — Instagram [@jxj.jose.jxj](https://www.instagram.com/jxj
 |---|---|
 | **metodo-projeto** (project method) | **Plan lock**: no code until the full `ROADMAP.md` is approved. Steps and sub-steps, one at a time; "approved" = tick + commit + next. Live checklist, `PLANOS-FUTUROS.md` (future ideas), "really done" checklist, no silent errors, security rules, git backups, performance checks. |
 | **design-sistema** (design system) | HTML samples → you choose → rules written in `design/REGRAS.md` → components → screens → visual review. Universal principles (no explanatory text, color only with meaning, concentric corners, calm when idle, accessibility) plus a default style each project can override. |
+| **seguranca** (security) | Security from plan to delivery: secrets, inputs, login and permissions, dependencies, headers, rate limits, LGPD, plus Terms of Use and Privacy Policy with recorded consent. A fixed review step before every delivery. Terms reduce legal risk but never remove it; have a lawyer review them. |
 
 The two work as a pair: each one knows which rules belong to the other, and there is a clear priority order
 (your request → project files → these skills → third-party skills → AI defaults), so rules never fight each other.

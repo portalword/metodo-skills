@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema Vidro fosco</title>
+<!--
+  Tema pronto "Vidro fosco" da design-sistema. Troque só as variáveis de :root.
+  Fundo: uma foto real do projeto em --foto (url(...)); sem foto, fica o degradê abaixo.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --foto: radial-gradient(60% 50% at 20% 15%, #5b7a8c 0%, transparent 70%),
+            radial-gradient(50% 40% at 85% 30%, #2e4756 0%, transparent 70%),
+            radial-gradient(70% 60% at 50% 100%, #1b2a33 0%, transparent 70%), #0d1418;
+    --vidro: rgba(28, 36, 42, .55); --vidro2: rgba(255, 255, 255, .06);
+    --borda: rgba(255, 255, 255, .12); --texto: #f1f4f6; --suave: #9aa7b0;
+    --marca: #8ec5ff; --ok: #6ee7b7; --alerta: #fbbf24;
+    --blur: 22px; --r: 24px; --r2: 16px; --pad: 8px;
+    --font: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; background: var(--foto); background-size: cover; font-family: var(--font); color: var(--texto);
+    display: grid; place-items: center; padding: 24px 16px; }
+  body::before { content: ""; position: fixed; inset: 0; backdrop-filter: blur(6px); pointer-events: none; }
+  .app { position: relative; width: min(420px, 100%); display: grid; gap: 12px; }
+  .vidro { background: var(--vidro); border: 1px solid var(--borda); border-radius: var(--r);
+    backdrop-filter: blur(var(--blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--blur)) saturate(140%);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+    animation: sobe 500ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  @keyframes sobe { from { opacity: 0; transform: translateY(12px) scale(.98); filter: blur(4px); } }
+  .topo { display: flex; justify-content: flex-end; gap: 8px; }
+  .ic { all: unset; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 99px; }
+  .ic svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .ic:hover, .pessoa:hover { background: rgba(255, 255, 255, .12); }
+  .ic:focus-visible, .pessoa:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+  .pessoa { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; border-radius: 99px; }
+  .av { width: 32px; height: 32px; border-radius: 99px; background: #dbe7f0; color: #1b2a33; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+  .pessoa small { display: block; color: var(--suave); font-size: 11px; }
+  .painel { padding: 18px var(--pad) var(--pad); }
+  .painel > h2 { font-size: 19px; font-weight: 500; padding: 0 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); }
+  .c { background: var(--vidro2); border: 1px solid var(--borda); border-radius: var(--r2); padding: 12px; min-height: 120px;
+    display: flex; flex-direction: column; gap: 6px; transition: transform 200ms, background 200ms; }
+  .c:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .09); }
+  .c span { color: var(--suave); font-size: 12px; }
+  .n { font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; }
+  .pill { font-size: 11px; padding: 3px 8px; border-radius: 99px; background: rgba(255, 255, 255, .1); color: var(--texto); }
+  .pill.ok { background: rgba(110, 231, 183, .16); color: var(--ok); }
+  .pill.al { background: rgba(251, 191, 36, .16); color: var(--alerta); }
+  .c svg { margin-top: auto; width: 100%; height: 36px; }
+  .gauge { display: grid; place-items: center; margin-top: auto; position: relative; }
+  .gauge b { position: absolute; bottom: 4px; font-size: 22px; font-weight: 500; }
+  .faixa { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .faixa .l { display: flex; justify-content: space-between; color: var(--suave); font-size: 12px; }
+  .barras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .barras i { height: 26px; border-radius: 8px; background: rgba(255, 255, 255, .08); }
+  .barras i.on { background: linear-gradient(90deg, var(--marca), #5aa6f2); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="topo vidro" style="--i:0; background: transparent; border: 0; box-shadow: none; backdrop-filter: none">
+    <button class="ic vidro" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></button>
+    <button class="pessoa vidro" aria-label="Conta" title="Conta"><span class="av">AB</span><span>Ana B.<small>Gerente</small></span></button>
+  </div>
+  <section class="painel vidro" style="--i:1">
+    <h2>Visão geral <button class="ic" aria-label="Abrir" title="Abrir"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></h2>
+    <div class="grade">
+      <div class="c"><span>Pedidos</span><div class="n">12,7<small>mil</small></div><span class="pill ok" style="align-self:flex-start">No ritmo</span>
+        <svg viewBox="0 0 100 36" preserveAspectRatio="none"><path d="M0 30 C20 28 30 22 45 20 S70 12 100 4" stroke="var(--marca)" stroke-width="2" fill="none"/></svg></div>
+      <div class="c"><span>Equipes ativas</span><div class="n">2 <span class="pill al">2 fora</span></div>
+        <svg viewBox="0 0 100 36"><g stroke="var(--texto)" stroke-width="2" stroke-linecap="round"><line x1="10" y1="34" x2="10" y2="14"/><line x1="30" y1="34" x2="30" y2="20"/><line x1="50" y1="34" x2="50" y2="8"/><line x1="70" y1="34" x2="70" y2="18"/><line x1="90" y1="34" x2="90" y2="24"/></g><circle cx="50" cy="8" r="4" fill="var(--marca)"/></svg></div>
+      <div class="c"><span>Hoje</span><div class="n">1.730</div><span class="pill" style="align-self:flex-start">Subindo</span>
+        <svg viewBox="0 0 100 36" preserveAspectRatio="none"><path d="M0 32 L20 26 L35 28 L55 16 L75 18 L100 6" stroke="var(--marca)" stroke-width="2" fill="none"/></svg></div>
+      <div class="c"><span>Qualidade A</span>
+        <div class="gauge"><svg viewBox="0 0 100 56" style="height:64px"><path d="M10 50 A40 40 0 0 1 90 50" stroke="rgba(255,255,255,.12)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M10 50 A40 40 0 0 1 90 50" stroke="var(--marca)" stroke-width="8" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="56 100"/></svg><b>56%</b></div></div>
+    </div>
+  </section>
+  <section class="faixa vidro" style="--i:2">
+    <div class="l"><span>Ordem 0712 · Equipe 2</span><span>3/4</span></div>
+    <div class="barras"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  </section>
+</main>
+</body>
+</html>

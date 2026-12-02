@@ -9,7 +9,7 @@ case "$TARGET" in --no-third-party) TARGET="$HOME/.claude"; SKIP=1;; esac
 mkdir -p "$TARGET/skills" "$TARGET/commands" "$TARGET/agents"
 
 echo "Installing metodo-projeto and design-sistema into $TARGET/skills"
-cp -R "$HERE/skills/metodo-projeto" "$HERE/skills/design-sistema" "$TARGET/skills/"
+cp -R "$HERE/skills/metodo-projeto" "$HERE/skills/design-sistema" "$HERE/skills/seguranca" "$TARGET/skills/"
 echo "Installing chat commands into $TARGET/commands"
 cp "$HERE"/commands/*.md "$TARGET/commands/"
 echo "Installing the testador agent into $TARGET/agents"

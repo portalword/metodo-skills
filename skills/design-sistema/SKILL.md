@@ -29,6 +29,7 @@ O visual nasce de **decisões pequenas, vistas e aprovadas**, que viram **regras
 
 - `design/REGRAS.md` (no projeto) — a lei visual daquele projeto. Mudou de ideia? Atualize ele **primeiro**.
 - `kit/amostras.html` — modelo para as amostras do passo 2.1.
+- `kit/tema-vidro.html` — tema pronto **Vidro fosco** (ver §2, passo 1).
 - `exemplo/REGRAS-gemini.md` — exemplo de formato (projeto Gemini). **Não copie as cores/mascote dele.**
 - `skills/` — cópias da taste-skill, interface-design e transitions (ver §5); a dataviz é usada pelo nome.
 
@@ -37,6 +38,9 @@ O visual nasce de **decisões pequenas, vistas e aprovadas**, que viram **regras
 1. **Identidade em amostras.** Para cada decisão, copie `kit/amostras.html` para `design/1.x-nome.html`, troque as
    variáveis das 4 opções e pergunte qual ele quer: 1.1 paleta · 1.2 fonte · 1.3 ícones · 1.4 forma (cantos, bordas,
    sombra) · 1.5 movimento · 1.6 marca/mascote (se houver). Nunca decida sozinho: mostre e deixe ele escolher.
+   **Antes disso, pergunte o tema base:** Padrão (§4) · **Vidro fosco** (`kit/tema-vidro.html`: painel escuro translúcido
+   sobre foto desfocada, cartões de número, minigráficos, pílulas e medidor) · do zero. O tema só dá o ponto de partida;
+   as amostras ajustam cor, fonte e forma por cima dele.
 2. **Regras escritas.** Cada escolha aprovada vai para `design/REGRAS.md`, com valores exatos. Formato que a aba Design do
    checklist entende: cores em hex (`#01258F`), fontes como `**Nome** para …`, cantos como `nome 10` numa seção "Forma".
 3. **Peças primeiro.** Componentes base (botão, campo, cartão, lista, toggle, segmentado, menu, modal, toast, medidores,

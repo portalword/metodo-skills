@@ -75,7 +75,9 @@ parte do plano, não do código.
      2. **Teste rápido de interface:** prints de cada tela → **crítico visual** (design-sistema §8: prints + `Passo · o que é`;
         ele lê Contrato e REGRAS sozinho e recusa qualquer defeito). Corrija tudo até aprovar.
      3. **Conferir problemas:** releia Contrato e checklist, resolva `[ ]`/`[-]` que sobraram, comentários sem resposta.
-     4. **Empacotar:** instalador/deploy + lista de entregas do "Pronto quando".
+     4. **Segurança** (projeto com site, servidor, login ou dados de usuários): revisão da skill `seguranca` §3, com
+        Termos e Privacidade (§4 dela). Qualquer `falhou` = não fecha.
+     5. **Empacotar:** instalador/deploy + lista de entregas do "Pronto quando".
 4. Mostre o plano (checklist ao vivo, §2) e pergunte o que tirar, mudar ou acrescentar. Ajuste até ele aprovar.
 5. **Plano aprovado** = ele diz "aprovado" para o plano. Escreva no topo do ROADMAP a linha
    `> Plano aprovado em DD/MM/AAAA — código liberado.` Só a partir daí comece o Passo 1.
@@ -251,6 +253,9 @@ Config em `SUBAGENTS.json` (aba Agentes); sem o campo: ativo, limite 3, `sonnet`
 - **Ações perigosas** (encerrar processos, apagar dados, mexer no sistema) só com confirmação dele; o programa não as faz
   sozinho por pedido de uma IA.
 - **Contas externas:** dê o passo a passo para ele criar; ele cola as credenciais no programa.
+- **Projeto com site, servidor, login ou dados de usuários:** siga a skill `seguranca` desde o plano (Contrato, código e
+  revisão na Entrega). Todo produto com usuários tem Termos de Uso e Política de Privacidade, com aceite gravado.
+  Diga que termos não isentam de tudo e que um advogado deve revisar antes de publicar.
 
 ## 6. Desempenho
 

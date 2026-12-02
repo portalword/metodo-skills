@@ -384,5 +384,10 @@
   document.querySelector("#tema").addEventListener("click", () => tema(document.documentElement.dataset.tema === "claro" ? "escuro" : "claro"));
   carregar(); setInterval(() => { carregar(); if (filtro === "subagents") desenharSubs(); }, 2000);
 </script>
+<script>
+  // ícone sem texto: o nome aparece no hover (regra da design-sistema)
+  const dica = () => document.querySelectorAll("button[aria-label]:not([title])").forEach((b) => { if (!b.textContent.trim()) b.title = b.getAttribute("aria-label"); });
+  new MutationObserver(dica).observe(document.body, { childList: true, subtree: true }); dica();
+</script>
 </body>
 </html>
