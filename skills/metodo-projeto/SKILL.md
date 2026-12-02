@@ -275,6 +275,11 @@ Config em `SUBAGENTS.json` (aba Agentes); sem o campo: ativo, limite 3, `sonnet`
 - Respostas curtas, em português, direto ao ponto (ele se importa com tokens). Diga o que foi feito, o que não foi
   testado e o que precisa dele. Nunca diga "funciona" sem ter verificado. Erro seu: assuma em uma frase.
 - Decisões fixas ficam em arquivos do projeto (ROADMAP, `design/REGRAS.md`); preferências gerais dele, na memória da IA.
+- **Nunca espere rodando.** Precisa de algo dele (abrir o Chrome, logar, clicar, testar, responder)? Peça em uma linha
+  e **termine a resposta**. Proibido checar de novo em loop, `sleep`, repetir comando ou ler a tela até ele fazer: isso
+  gasta tokens. Só continue quando ele mandar mensagem.
+- **Chat mínimo (obrigatório, para gastar menos tokens):** quase nada no chat. Nada entre ferramentas; no fim, só o
+  resultado em poucas linhas, erro, o que não foi testado e a pergunta. Sem resumo, sem repetir, sem explicar o óbvio.
 - **Chat curto (vale para toda resposta):** o detalhe mora nos arquivos e no checklist; o chat só avisa.
   - **Até 8 linhas.** Passe disso só em plano, perguntas, decisão difícil ou `/detalhes` (ou se ele pedir detalhe).
   - Um título `##`; listas com `-`, uma ideia por linha; tabela só se comparar 3 ou mais coisas; `---` só antes do que
