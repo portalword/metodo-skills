@@ -2,7 +2,7 @@
 
 **Plan first. One step at a time. A design system that stays consistent.**
 
-Two AI agent skills that turn any coding AI (Claude Code, Codex, Cursor, DeepSeek Harness…) into a disciplined project
+Two AI agent skills that turn any coding AI (Claude Code, Gemini CLI, DeepSeek Harness, Codex, Cursor…) into a disciplined project
 partner: it plans the whole project before writing code, builds it one approved step at a time, keeps a live checklist you
 can tick and comment on, and designs the interface from a written rule book instead of guessing.
 
@@ -61,6 +61,8 @@ Every time the checklist opens (or when the AI can't open a browser) it sends th
 | `/marcar` `/metade` `/desmarcar 1.2` · `/check` `/half` `/uncheck 1.2` | mark done · half-done · not done |
 | `/comentar` · `/comment 1.2 text` | comment on an item |
 | `/detalhes` · `/details 1.2` | more details (replies are short by default) |
+| `/goal-passos` · `/goal-checklist` | does every step without waiting for your approval; at the end lists what you still need to check |
+| `/contrato` · `/contract` | sends the contract template; you fill it, the AI corrects it and writes it to the Contract tab |
 
 In **Claude Code** they are real slash commands. In other tools, type them in the chat; the AI runs
 `kit/checklist/texto.py` and shows the result.
@@ -74,17 +76,24 @@ In **Claude Code** they are real slash commands. In other tools, type them in th
 ```powershell
 # Windows
 git clone https://github.com/portalword/metodo-skills
-powershell -ExecutionPolicy Bypass -File metodo-skills\install.ps1
+powershell -ExecutionPolicy Bypass -File metodo-skills\install.ps1 -Harness all
 ```
 
 ```sh
 # macOS / Linux
 git clone https://github.com/portalword/metodo-skills
-sh metodo-skills/install.sh
+sh metodo-skills/install.sh all
 ```
 
-The installer copies both skills and the chat commands into `~/.claude` (pass another folder for other tools), then asks
-before downloading the third-party skills from their **official** sources.
+| `-Harness` / argument | Installs into | Chat commands |
+|---|---|---|
+| `claude` (default) | `~/.claude` (Claude Code) | real `/commands` + testador agent |
+| `gemini` | `~/.gemini` (Gemini CLI) | real `/commands` (`.toml`) |
+| `agents` | `~/.agents` (DeepSeek Harness, Codex, opencode and other tools that read `SKILL.md`) | the skill itself answers them |
+| `all` | all of the above | |
+
+Then the installer asks before downloading the third-party skills from their **official** sources.
+After changing a command in `commands/`, run `python tools/gerar-gemini.py` to rebuild the Gemini versions.
 
 ### Third-party skills (not included — installed from their authors)
 

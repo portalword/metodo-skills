@@ -1,24 +1,42 @@
 # metodo-skills installer (Windows / PowerShell)
-# Usage:  powershell -ExecutionPolicy Bypass -File install.ps1  [-Target "$HOME\.claude"]  [-NoThirdParty]
+# Usage:  powershell -ExecutionPolicy Bypass -File install.ps1  [-Harness claude|gemini|agents|all]  [-Target <folder>]  [-NoThirdParty]
+#   claude = Claude Code (~/.claude) · gemini = Gemini CLI (~/.gemini) · agents = DeepSeek Harness, Codex and others (~/.agents)
 param(
-  [string]$Target = "$HOME\.claude",
+  [ValidateSet("claude", "gemini", "agents", "all")][string]$Harness = "claude",
+  [string]$Target = "",
   [switch]$NoThirdParty
 )
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$skills = Join-Path $Target "skills"
-$commands = Join-Path $Target "commands"
-$agents = Join-Path $Target "agents"
-New-Item -ItemType Directory -Force $skills, $commands, $agents | Out-Null
+$list = if ($Harness -eq "all") { "claude", "gemini", "agents" } else { @($Harness) }
 
-Write-Host "Installing metodo-projeto and design-sistema into $skills"
-Copy-Item -Recurse -Force (Join-Path $here "skills\metodo-projeto") $skills
-Copy-Item -Recurse -Force (Join-Path $here "skills\design-sistema") $skills
-Copy-Item -Recurse -Force (Join-Path $here "skills\seguranca") $skills
-Write-Host "Installing chat commands into $commands"
-Copy-Item -Force (Join-Path $here "commands\*.md") $commands
-Write-Host "Installing the testador agent into $agents"
-Copy-Item -Force (Join-Path $here "agents\*.md") $agents
+foreach ($h in $list) {
+  $base = if ($Target -and $list.Count -eq 1) { $Target } else { Join-Path $HOME ".$h" }
+  $skills = Join-Path $base "skills"
+  New-Item -ItemType Directory -Force $skills | Out-Null
+  Write-Host "[$h] skills -> $skills"
+  foreach ($s in "metodo-projeto", "design-sistema", "seguranca") { Copy-Item -Recurse -Force (Join-Path $here "skills\$s") $skills }
+  if ($h -eq "claude") {
+    $commands = Join-Path $base "commands"; $agents = Join-Path $base "agents"
+    New-Item -ItemType Directory -Force $commands, $agents | Out-Null
+    foreach ($f in Get-ChildItem (Join-Path $here "commands\*.md")) {
+      $txt = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8).Replace('~/.claude/skills', $skills.Replace([char]92, '/'))
+      [IO.File]::WriteAllText((Join-Path $commands $f.Name), $txt, (New-Object Text.UTF8Encoding $false))
+    }
+    Copy-Item -Force (Join-Path $here "agents\*.md") $agents
+    Write-Host "[$h] commands + testador agent installed"
+  } elseif ($h -eq "gemini") {
+    $commands = Join-Path $base "commands"
+    New-Item -ItemType Directory -Force $commands | Out-Null
+    foreach ($f in Get-ChildItem (Join-Path $here "gemini\commands\*.toml")) {
+      $txt = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8).Replace('~/.gemini/skills', $skills.Replace([char]92, '/'))
+      [IO.File]::WriteAllText((Join-Path $commands $f.Name), $txt, (New-Object Text.UTF8Encoding $false))
+    }
+    Write-Host "[$h] /commands installed (Gemini CLI)"
+  } else {
+    Write-Host "[$h] no command files: the skill itself answers /checklist, /goal-passos, /contrato..."
+  }
+}
 
 if ($NoThirdParty) { Write-Host "Done (third-party skills skipped)."; exit 0 }
 

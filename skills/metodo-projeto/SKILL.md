@@ -151,6 +151,8 @@ rode Python e abra um navegador (Claude Code, Codex, DeepSeek Harness, Cursor…
   /marcar 1.2 · /metade 1.2 · /desmarcar 1.2 (/check · /half · /uncheck)
   /comentar 1.2 texto (/comment)
   /detalhes 1.2 — mais detalhes (/details)
+  /goal-passos — faz tudo sem esperar aprovado (/goal-checklist)
+  /contrato — você preenche, a IA corrige e grava (/contract)
   ```
   Comando em inglês = o mesmo em português (todo→falta, done→feitos, current→atual, future→futuro, comments→comentarios,
   check→marcar, half→metade, uncheck→desmarcar, comment→comentar, details→detalhes). `/detalhes [passo]` não usa o
@@ -158,6 +160,9 @@ rode Python e abra um navegador (Claude Code, Codex, DeepSeek Harness, Cursor…
   Quando ele digitar um desses, rode `python "<pasta desta skill>/kit/checklist/texto.py" "<pasta do projeto>" <comando> [id] [texto]`
   e mostre a saída como veio (em `/comentar`, depois responda ao comentário). No Claude Code eles já existem como
   comandos de verdade em `~/.claude/commands/`.
+  `/goal-passos` e `/contrato` não usam o `texto.py`: siga `<pasta desta skill>/comandos/goal-passos.md` e
+  `comandos/contrato.md`. **Qualquer IA (Claude, Gemini, DeepSeek…):** sem comandos de verdade instalados, quando ele
+  digitar um destes comandos, faça o mesmo que o comando faria, por esta lista.
 - **Aba Design:** mostra o `design/REGRAS.md` (cores, fontes, cantos) — o formato que ela entende está na design-sistema.
 
 ## 3. Ritmo de trabalho

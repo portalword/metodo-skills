@@ -1,19 +1,31 @@
 #!/usr/bin/env sh
 # metodo-skills installer (macOS / Linux)
-# Usage:  sh install.sh [target-dir, default ~/.claude] [--no-third-party]
+# Usage:  sh install.sh [claude|gemini|agents|all] [--no-third-party]
+#   claude = Claude Code (~/.claude) · gemini = Gemini CLI (~/.gemini) · agents = DeepSeek Harness, Codex and others (~/.agents)
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
-TARGET="${1:-$HOME/.claude}"
-case "$TARGET" in --no-third-party) TARGET="$HOME/.claude"; SKIP=1;; esac
-[ "$2" = "--no-third-party" ] && SKIP=1
-mkdir -p "$TARGET/skills" "$TARGET/commands" "$TARGET/agents"
+H=claude
+for a in "$@"; do case "$a" in --no-third-party) SKIP=1;; claude|gemini|agents|all) H="$a";; esac; done
+[ "$H" = all ] && H="claude gemini agents"
 
-echo "Installing metodo-projeto and design-sistema into $TARGET/skills"
-cp -R "$HERE/skills/metodo-projeto" "$HERE/skills/design-sistema" "$HERE/skills/seguranca" "$TARGET/skills/"
-echo "Installing chat commands into $TARGET/commands"
-cp "$HERE"/commands/*.md "$TARGET/commands/"
-echo "Installing the testador agent into $TARGET/agents"
-cp "$HERE"/agents/*.md "$TARGET/agents/"
+for h in $H; do
+  BASE="$HOME/.$h"
+  mkdir -p "$BASE/skills"
+  echo "[$h] skills -> $BASE/skills"
+  cp -R "$HERE/skills/metodo-projeto" "$HERE/skills/design-sistema" "$HERE/skills/seguranca" "$BASE/skills/"
+  case "$h" in
+    claude)
+      mkdir -p "$BASE/commands" "$BASE/agents"
+      for f in "$HERE"/commands/*.md; do sed "s#~/\.claude/skills#$BASE/skills#g" "$f" > "$BASE/commands/$(basename "$f")"; done
+      cp "$HERE"/agents/*.md "$BASE/agents/"
+      echo "[$h] commands + testador agent installed";;
+    gemini)
+      mkdir -p "$BASE/commands"
+      for f in "$HERE"/gemini/commands/*.toml; do sed "s#~/\.gemini/skills#$BASE/skills#g" "$f" > "$BASE/commands/$(basename "$f")"; done
+      echo "[$h] /commands installed (Gemini CLI)";;
+    *) echo "[$h] no command files: the skill itself answers /checklist, /goal-passos, /contrato...";;
+  esac
+done
 
 [ -n "$SKIP" ] && { echo "Done (third-party skills skipped)."; exit 0; }
 

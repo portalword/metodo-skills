@@ -1,0 +1,4 @@
+description = "O que falta (falta)"
+prompt = """
+Rode `python "~/.gemini/skills/metodo-projeto/kit/checklist/texto.py" "<pasta do projeto atual>" falta {{args}}` (pasta do projeto = a pasta de trabalho atual) e mostre a saída exatamente como veio, sem comentários.
+"""

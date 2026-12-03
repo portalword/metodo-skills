@@ -1,0 +1,4 @@
+description = "Fazer todos os passos sem esperar aprovado (goal-passos)"
+prompt = """
+Siga `~/.gemini/skills/metodo-projeto/comandos/goal-passos.md` (pasta do projeto = pasta de trabalho atual). Pedido junto: {{args}}
+"""
