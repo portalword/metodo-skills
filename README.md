@@ -121,3 +121,25 @@ any that are missing.
 © José ([@jxj.jose.jxj](https://www.instagram.com/jxj.jose.jxj)). Free to **use** in your own projects, personal or
 commercial. **Not allowed:** republishing, selling, or redistributing these skills (modified or not) as your own.
 See [LICENSE](LICENSE).
+
+## Hermes Agent e Codex
+
+Precisa de Python 3.11+. O instalador copia as skills, adapta os caminhos e cria os comandos e o Testador.
+
+| Plataforma | Windows | Linux / macOS | Pasta |
+|---|---|---|---|
+| Hermes Agent | `powershell -ExecutionPolicy Bypass -File ports\hermes\install.ps1` | `sh ports/hermes/install.sh` | `~/.hermes/skills/metodo/` |
+| Codex | `powershell -ExecutionPolicy Bypass -File ports\codex\install.ps1` | `sh ports/codex/install.sh` | `~/.agents/skills/` + `~/.codex/agents/testador.toml` |
+
+| Parte | Claude Code | Hermes Agent | Codex |
+|---|---|---|---|
+| Plano, ROADMAP, Contrato, PLANOS-FUTUROS, git | igual | igual | igual |
+| design-sistema, seguranca | igual | igual | igual |
+| Checklist ao vivo (`servidor.py`) | navegador lateral | adaptado: abre no seu navegador | adaptado: abre no seu navegador |
+| Comandos `/marcar`, `/falta`… | comandos de verdade | adaptado: cada um é skill e vira `/nome` | adaptado: a IA reconhece `/nome`; ou `$metodo-nome` |
+| Testador | subagente | adaptado: `delegate_task` | adaptado: subagente `testador` (TOML) |
+| Crítico visual | subagente | adaptado: `delegate_task` | adaptado: subagente `default` |
+| Prints para o Crítico | sim | só com modelo com visão | depende do modelo |
+| Ferramentas do navegador do Claude | sim | não existe (navegador do Hermes ou você) | não existe |
+
+Conferir sem instalar: `python ports/portar.py hermes --testar` (ou `codex`).
