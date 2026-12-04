@@ -102,6 +102,7 @@ After changing a command in `commands/`, run `python tools/gerar-gemini.py` to r
 | design-taste-frontend | websites and landing pages | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) |
 | interface-design | apps, dashboards, settings, tables | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) |
 | transitions-dev / transitions-polish | animations and motion timing | [transitions.dev](https://transitions.dev) (manual download, see their terms) |
+| lgpd-skills (lgpd-audit + 18) | LGPD audit, used by `seguranca` | [goul4rt/lgpd-skills](https://github.com/goul4rt/lgpd-skills) |
 | dataviz | charts and KPIs | built into some AI tools; skipped if missing |
 
 They belong to their authors and are **not** redistributed here. `design-sistema` works without them and offers to install

@@ -41,6 +41,8 @@ Rode e mostre o resultado, uma linha por item: `ok`, `falhou` (com o arquivo) ou
 5. Cabeçalhos e HTTPS conferidos na resposta real.
 6. Limite de tentativas funcionando.
 7. Termos e Privacidade presentes, aceite gravado (§4).
+8. Com dados pessoais: rode a skill `lgpd-audit` (terceiros, goul4rt/lgpd-skills, MIT) e traga os achados para esta
+   lista. Ela para nos checkpoints jurídicos; respeite. Sem ela instalada, siga só os itens acima.
 Qualquer `falhou` = Entrega não fecha. Item que só ele pode testar (domínio, servidor real) vai para "precisa de você".
 
 ## 4. Termos de Uso e Política de Privacidade
@@ -56,4 +58,5 @@ Qualquer `falhou` = Entrega não fecha. Item que só ele pode testar (domínio, 
   direitos do titular (ver, corrigir, apagar, levar os dados) e o contato do responsável.
 - **Avise sempre, em uma linha:** termo nenhum isenta de tudo. No Brasil, cláusula que tira toda a responsabilidade pode
   ser anulada (CDC). Os termos reduzem o risco; antes de publicar, um advogado deve revisar.
+- Política de Privacidade completa: use a sub-skill `lgpd-privacy-policy` quando instalada.
 - Nunca copie termos de outro site: escreva para o produto, com o nome e o contato que ele der.

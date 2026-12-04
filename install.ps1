@@ -45,13 +45,15 @@ Write-Host ""
 Write-Host "Third-party skills (downloaded from their official sources):"
 Write-Host "  design-taste-frontend  https://github.com/Leonxlnx/taste-skill"
 Write-Host "  interface-design       https://github.com/Dammyjay93/interface-design"
+Write-Host "  lgpd-skills            https://github.com/goul4rt/lgpd-skills"
 Write-Host "  transitions-dev/polish https://transitions.dev  (manual download, see their terms)"
-$ok = Read-Host "Download the first two now? (y/n)"
+$ok = Read-Host "Download them now? (y/n)"
 if ($ok -notmatch '^[yYsS]') { Write-Host "Skipped. The skills still work without them."; exit 0 }
 if (-not (Get-Command npx -ErrorAction SilentlyContinue)) {
   Write-Host "npx (Node.js) not found. Install Node.js, or install them manually from the links above."; exit 0
 }
 npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend
 npx skills add https://github.com/Dammyjay93/interface-design --skill interface-design
+npx skills add goul4rt/lgpd-skills
 Write-Host ""
 Write-Host "Done. transitions-dev / transitions-polish: get them at https://transitions.dev"

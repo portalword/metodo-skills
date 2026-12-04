@@ -34,11 +34,13 @@ echo ""
 echo "Third-party skills (downloaded from their official sources):"
 echo "  design-taste-frontend  https://github.com/Leonxlnx/taste-skill"
 echo "  interface-design       https://github.com/Dammyjay93/interface-design"
+echo "  lgpd-skills            https://github.com/goul4rt/lgpd-skills"
 echo "  transitions-dev/polish https://transitions.dev  (manual download, see their terms)"
-printf "Download the first two now? (y/n) "; read OK
+printf "Download them now? (y/n) "; read OK
 case "$OK" in y*|Y*|s*|S*) ;; *) echo "Skipped. The skills still work without them."; exit 0;; esac
 command -v npx >/dev/null 2>&1 || { echo "npx (Node.js) not found. Install Node.js, or install them manually from the links above."; exit 0; }
 npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend
 npx skills add https://github.com/Dammyjay93/interface-design --skill interface-design
+npx skills add goul4rt/lgpd-skills
 echo ""
 echo "Done. transitions-dev / transitions-polish: get them at https://transitions.dev"

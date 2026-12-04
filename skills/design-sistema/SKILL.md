@@ -69,6 +69,32 @@ O visual nasce de **decisões pequenas, vistas e aprovadas**, que viram **regras
 - **Acessibilidade:** contraste legível (texto ~4.5:1); opção de desligar animações + `prefers-reduced-motion`;
   tudo clicável funciona pelo teclado, com foco visível e Esc fechando menus/modais.
 
+## 3.1 Animação e interação (regras fixas)
+- **Tempo:** micro-interação (hover, toque, toggle) 100–200 ms; abrir/entrar 200–300 ms; nada de interface passa de
+  ~400 ms. Resposta ao clique em menos de 100 ms (o usuário nunca espera sem sinal).
+- **Mola, não linha reta:** prefira curva de mola (`cubic-bezier(.16,1,.3,1)` ou spring) a `linear`/`ease`. Entra rápido
+  e assenta devagar; sai mais rápido do que entrou.
+- **Interrompível:** toda animação pode ser cortada no meio (passar o mouse de novo, clicar de novo) sem pular nem travar.
+- **Origem:** o que abre cresce a partir de onde foi clicado (menu sai do botão, modal do gatilho).
+- **Escalonar:** listas e cartões entram um após o outro (40–90 ms entre itens), nunca todos juntos.
+- **Antecipar e acompanhar:** pressionar encolhe levemente (escala .97–.98); soltar volta com um pequeno passo além.
+  Arrastar além do limite estica e volta (elástico).
+- **Destaque único:** só um elemento por tela se mexe sozinho para chamar atenção (o resto fica calmo).
+- **Alvo grande e perto:** botões principais grandes e perto do uso (Fitts); poucas escolhas por vez (Hick).
+- **Fim marcante:** o último momento de um fluxo (salvou, enviou, concluiu) tem uma animação de sucesso clara.
+- **Abas:** troca com indicador que desliza (pílula deslizante); alternativas aceitas: pílula que estica, ícone que
+  preenche, rótulo que expande.
+- **Carregando:** layout conhecido → skeleton com brilho passando; layout desconhecido → spinner. Nunca deixe a tela
+  pular quando os dados chegam.
+- **Toggle × checkbox:** toggle = efeito na hora (modo escuro); checkbox = vale só ao enviar (aceitar termos).
+- **Vidro:** só no que flutua (barra, botão, menu); nunca no conteúdo e nunca vidro sobre vidro.
+- **Nomes certos ao pedir:** skeleton, toast, tooltip, popover, dropdown, bottom sheet, modal, segmented control, chip.
+- **Estilos de animação para oferecer nas amostras (1.5 movimento):** partículas, metal líquido, holográfico, neon,
+  tipografia cinética, isométrico, clay 3D, quadrinhos, VHS retrô, neo-brutalismo, wireframe 3D, vidro, ASCII,
+  gradiente em malha, letreiro split-flap, halftone, blueprint, Bauhaus, pixel art, art déco.
+- **Vídeo/motion (fora da interface):** para abertura, anúncio ou explicativo animado, use a skill `claude-video`.
+- Sempre respeite `prefers-reduced-motion` (troca movimento por fade curto).
+
 ## 4. Estilo padrão (ponto de partida — o REGRAS.md do projeto pode trocar)
 
 - Paleta curta: fundo + 1–2 cores de marca (gradiente permitido) + cinzas para botões.
@@ -104,6 +130,7 @@ não permite redistribuir).
 - [ ] Estados vazio/carregando/erro; hover/ativo/foco/desativado.
 - [ ] Textos longos cortam com "…" ou quebram sem estourar; tela pequena sem nada saindo ou sobrepondo.
 - [ ] Teclado: Tab na ordem certa, foco visível, Esc fecha.
+- [ ] Animações seguem §3.1 (tempo, mola, escalonar, interrompível, skeleton/spinner certo).
 - [ ] Nenhum dado de exemplo onde já devia ser real; nenhum texto explicativo; nenhum emoji.
 
 ## 7. Verificação
